@@ -1,0 +1,15 @@
+# Python bytecode and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+
+# Generated charts and local configuration
+feature_importance.png
+.env
