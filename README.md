@@ -1,6 +1,43 @@
 # Loan Approval Prediction
 
-A small, reproducible machine learning project that trains a random forest classifier on `Finance.csv` to predict loan approval (`Y` or `N`). The dataset is included in this repository.
+This Python project predicts the recorded outcome of a loan application using a random forest classifier. It uses features such as credit history, applicant and co-applicant income, loan amount, loan term, and property area to predict approval (`Y`) or denial (`N`).
+
+## Dataset
+
+[`Finance.csv`](Finance.csv) contains **614 labeled applications** with 422 approvals and 192 denials. The script uses `Loan_Status` as the target and excludes `Loan_ID` from the model inputs.
+
+| Fields | What they describe |
+| --- | --- |
+| `ApplicantIncome`, `CoapplicantIncome` | Income reported by the applicant and co-applicant |
+| `LoanAmount`, `Loan_Amount_Term`, `Credit_History` | Loan details and recorded credit history |
+| `Gender`, `Married`, `Dependents`, `Education`, `Self_Employed`, `Property_Area` | Applicant and property characteristics |
+
+## Model and evaluation
+
+1. Load the CSV with pandas and validate the required columns and target labels.
+2. Use a stratified 80/20 split with a fixed random seed. The training set contains 491 applications and the test set contains 123.
+3. Fit preprocessing on the training set. Fill missing numeric values with the median, fill missing categorical values with the most frequent category, and one-hot encode categorical features.
+4. Train a scikit-learn random forest with 300 trees, a maximum depth of 5, and balanced class weights. Evaluate it on the held-out test set.
+5. Report accuracy, a confusion matrix, per-class precision and recall, and feature importances. Credit history ranked highest in the fitted model's feature importance.
+
+### Test results
+
+The model correctly classified **98 of 123 applications**, for **79.67% accuracy**.
+
+| Actual outcome | Predicted denied | Predicted approved | Recall |
+| --- | ---: | ---: | ---: |
+| Denied | 16 | 22 | 42.11% |
+| Approved | 3 | 82 | 96.47% |
+
+Results describe a single split of the included dataset. The model missed 22 of 38 denials, and its performance on future applications and across demographic groups has not been evaluated. This is a learning project using historical outcomes.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| [`finance.py`](finance.py) | Loads the data, trains the model, and reports metrics |
+| [`Finance.csv`](Finance.csv) | Included application dataset |
+| [`requirements.txt`](requirements.txt) | Python dependencies for training and plotting |
 
 ## Requirements
 
@@ -47,18 +84,9 @@ The CSV is found relative to `finance.py`, so you can launch the script from ano
 python finance.py --data path/to/another_dataset.csv
 ```
 
-The script prints evaluation metrics and the most important features. It does not open a chart window by default. Save a chart or display one with:
+Use Matplotlib to save or display the feature importance chart:
 
 ```bash
 python finance.py --save-plot feature_importance.png
 python finance.py --show-plot
 ```
-
-## What the script does
-
-1. Checks that the input CSV has the expected loan data columns.
-2. Splits the data into stratified training and test sets.
-3. Imputes missing values and one-hot encodes categories inside a scikit-learn pipeline.
-4. Trains a seeded random forest and reports accuracy, a confusion matrix, and a classification report.
-
-The reported test metrics are for this dataset and split; they should not be treated as a guarantee of performance on future loan applications.
